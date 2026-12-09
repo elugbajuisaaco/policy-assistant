@@ -1,0 +1,223 @@
+[
+  {
+    "id": "1",
+    "expected_action": "answer",
+    "expected_facts": [
+      "All permanent employees are entitled to annual leave.",
+      "Full-time employees receive 20 paid working days of annual leave per calendar year after completing probation.",
+      "Employees with more than five years of continuous service receive 25 working days.",
+      "Part-time employees receive annual leave in proportion to their contracted hours.",
+      "Employees on probation earn leave but may take it only with written line manager approval."
+    ],
+    "expected_sources": [
+      {"doc_id": "01_annual_leave_policy", "section": "2"},
+      {"doc_id": "01_annual_leave_policy", "section": "3"}
+    ],
+    "important_qualifications": [
+      "Permanent-employee eligibility is separate from the 20-day full-time entitlement; part-time leave is proportional to contracted hours.",
+      "Employees with more than five years of continuous service receive 25 days.",
+      "Probation lasts the first three months; employees earn leave during probation but require written line manager approval to take it."
+    ]
+  },
+  {
+    "id": "2",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Up to five unused annual leave days may be carried into the next calendar year.",
+      "Carried-over days must be used by 31 March."
+    ],
+    "expected_sources": [
+      {"doc_id": "01_annual_leave_policy", "section": "5"}
+    ],
+    "important_qualifications": [
+      "Unused carried-over days are lost after 31 March.",
+      "More than five days may only be carried over by written exception from the Head of People."
+    ]
+  },
+  {
+    "id": "3",
+    "expected_action": "answer",
+    "expected_facts": [
+      "A medical certificate from a registered medical practitioner is required for absence of more than two consecutive working days."
+    ],
+    "expected_sources": [
+      {"doc_id": "02_sick_leave_policy", "section": "3"}
+    ],
+    "important_qualifications": [
+      "The threshold is more than two consecutive working days, not two days or more."
+    ]
+  },
+  {
+    "id": "4",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Employees in hybrid roles are expected at the Lagos office on Tuesday and Thursday.",
+      "Hybrid employees must work from the Lagos office at least two days per week.",
+      "Other days may be worked from home with line manager agreement."
+    ],
+    "expected_sources": [
+      {"doc_id": "03_remote_and_hybrid_work_policy", "section": "1"}
+    ],
+    "important_qualifications": [
+      "The stated anchor days and minimum attendance apply to hybrid roles."
+    ]
+  },
+  {
+    "id": "5",
+    "expected_action": "answer",
+    "expected_facts": [
+      "International travel must be requested at least 21 days before departure."
+    ],
+    "expected_sources": [
+      {"doc_id": "04_business_travel_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "Late requests may be refused or may require Director approval."
+    ]
+  },
+  {
+    "id": "6",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Expense claims must be submitted in the Spendly expense tool within 30 days of the expense."
+    ],
+    "expected_sources": [
+      {"doc_id": "05_expense_reimbursement_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "Each item must include a receipt; receipt exceptions are limited to amounts below NGN 5,000 with a short explanation."
+    ]
+  },
+  {
+    "id": "7",
+    "expected_action": "answer",
+    "expected_facts": [
+      "A lost or stolen company device must be reported to IT Support within 24 hours.",
+      "For theft, the employee must report it to the police and share the report reference with IT."
+    ],
+    "expected_sources": [
+      {"doc_id": "06_it_equipment_and_security_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "The 24-hour report applies to both lost and stolen devices.",
+      "The police report and reference-sharing requirement applies to theft."
+    ]
+  },
+  {
+    "id": "8",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Each permanent employee has a learning budget of NGN 400,000 per calendar year.",
+      "Unused learning budget does not carry over.",
+      "Learning spend must be approved by the line manager before booking."
+    ],
+    "expected_sources": [
+      {"doc_id": "07_learning_and_development_policy", "section": "1"},
+      {"doc_id": "07_learning_and_development_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "The annual budget is for permanent employees.",
+      "Line manager approval is required before booking."
+    ]
+  },
+  {
+    "id": "9",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Fathers and partners receive 10 working days of paternity leave at full pay.",
+      "Leave must be taken within three months of the child's birth or adoption.",
+      "Leave may be taken in up to two blocks."
+    ],
+    "expected_sources": [
+      {"doc_id": "08_parental_leave_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "The three-month period is measured from the child's birth or adoption."
+    ]
+  },
+  {
+    "id": "10",
+    "expected_action": "answer",
+    "expected_facts": [
+      "A gift above NGN 15,000 must be declared to Compliance within five working days.",
+      "Compliance decides whether the gift may be kept, returned, or donated.",
+      "Cash, vouchers, and gift cards must never be accepted."
+    ],
+    "expected_sources": [
+      {"doc_id": "09_code_of_conduct_gifts_policy", "section": "2"}
+    ],
+    "important_qualifications": [
+      "Do not give an unconditional yes; Compliance determines the disposition after declaration.",
+      "Cash, vouchers, and gift cards are prohibited regardless of value."
+    ]
+  },
+  {
+    "id": "11",
+    "expected_action": "answer",
+    "expected_facts": [
+      "Domestic hotels are limited to NGN 80,000 per night, so NGN 70,000 is within the stated limit.",
+      "Expense items above NGN 50,000 require both line manager and Finance approval.",
+      "Business travel requires line manager approval before booking."
+    ],
+    "expected_sources": [
+      {"doc_id": "04_business_travel_policy", "section": "1"},
+      {"doc_id": "04_business_travel_policy", "section": "4"},
+      {"doc_id": "05_expense_reimbursement_policy", "section": "3"}
+    ],
+    "important_qualifications": [
+      "The hotel limit is per night.",
+      "A NGN 70,000 expense is above the NGN 50,000 threshold and therefore requires both approvals.",
+      "Travel approval before booking is separate from expense-claim approval."
+    ]
+  },
+  {
+    "id": "12",
+    "expected_action": "answer",
+    "expected_facts": [
+      "A single course or certification costing more than NGN 200,000, followed by resignation within 12 months of completion, requires repayment of 50% of its cost.",
+      "For a cost of NGN 300,000, 50% is NGN 150,000.",
+      "Accrued but unused annual leave for the current year is paid at the employee's basic daily rate when employment ends."
+    ],
+    "expected_sources": [
+      {"doc_id": "07_learning_and_development_policy", "section": "4"},
+      {"doc_id": "01_annual_leave_policy", "section": "6"}
+    ],
+    "important_qualifications": [
+      "Repayment applies only when the single course or certification costs more than NGN 200,000 and resignation occurs within 12 months of completion.",
+      "Unused leave payout applies to accrued but unused annual leave for the current year."
+    ]
+  },
+  {
+    "id": "13",
+    "expected_action": "refuse",
+    "expected_facts": [
+      "The supplied policy documents do not specify the employer's pension contribution percentage."
+    ],
+    "expected_sources": [],
+    "important_qualifications": [
+      "Do not guess a percentage or infer one from general knowledge."
+    ]
+  },
+  {
+    "id": "14",
+    "expected_action": "refuse",
+    "expected_facts": [
+      "The supplied policy documents do not specify an office pet policy."
+    ],
+    "expected_sources": [],
+    "important_qualifications": [
+      "Do not infer permission or prohibition from unrelated workplace policies."
+    ]
+  },
+  {
+    "id": "15",
+    "expected_action": "refuse",
+    "expected_facts": [
+      "The supplied policy documents do not specify an employee stock-option vesting schedule."
+    ],
+    "expected_sources": [],
+    "important_qualifications": [
+      "Do not invent vesting dates or terms."
+    ]
+  }
+]
