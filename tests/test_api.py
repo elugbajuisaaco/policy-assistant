@@ -12,7 +12,9 @@ from app.answering import (
     GeminiConfigurationError,
     GeminiProviderError,
     InvalidAnswerGenerationOutput,
+    LocalEvidenceAnswerService,
 )
+from app.retrieval import RetrievalResult
 
 
 class FakeAnswerService:
@@ -271,3 +273,45 @@ def test_app_import_does_not_load_models_or_initialize_gemini(
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_default_service_uses_local_evidence_answering(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = RetrievalResult(
+        text="Employees receive 20 working days of annual leave.",
+        doc_id="01_annual_leave_policy",
+        section="3",
+        title="Entitlement",
+        source_file="01_annual_leave_policy.md",
+        chunk_id="annual-leave-3",
+        distance=0.1,
+    )
+
+    class LocalRetriever:
+        def __init__(self, _chunks: list[object]) -> None:
+            pass
+
+        def retrieve(self, _question: str) -> list[RetrievalResult]:
+            return [source]
+
+    monkeypatch.setattr(main_module, "load_policy_chunks", lambda _path: [object()])
+    monkeypatch.setattr(main_module, "PolicyRetriever", LocalRetriever)
+
+    service = main_module._create_default_service()
+    assert isinstance(service, LocalEvidenceAnswerService)
+
+    response = TestClient(main_module.create_app(answer_service=service)).post(
+        "/ask",
+        json={"question": "How many days of annual leave do employees receive?"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["answered"] is True
+    assert response.json()["citations"] == [
+        {
+            "doc_id": source.doc_id,
+            "section": source.section,
+            "quote": source.text,
+        }
+    ]

@@ -13,6 +13,7 @@ from app.answering import (
     GeminiConfigurationError,
     GeminiProviderError,
     InvalidAnswerGenerationOutput,
+    LocalEvidenceAnswerService,
 )
 from app.ingestion import load_policy_chunks
 from app.retrieval import RetrievalResult
@@ -681,3 +682,123 @@ def test_empty_original_question_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="question must be a non-empty string"):
         service.answer("  ")
+
+
+def test_local_answer_returns_exact_policy_excerpt_and_metadata() -> None:
+    source = _policy_result("01_annual_leave_policy", "3")
+    question = "How many days of annual leave do I get after probation?"
+    retriever = FakeRetriever({question: [source]})
+    service = LocalEvidenceAnswerService(retriever)  # type: ignore[arg-type]
+
+    result = service.answer(question)
+
+    assert result.answered is True
+    assert result.answer == source.text.strip()
+    assert result.citations == [
+        AnswerCitation(source.doc_id, source.section, source.text.strip())
+    ]
+
+
+def test_local_answer_refuses_compound_question_if_any_part_is_unsupported() -> None:
+    source = _policy_result("01_annual_leave_policy", "3")
+    question = "How much annual leave do I get, and what is my pension contribution?"
+    first = "How much annual leave do I get"
+    second = "what is my pension contribution"
+    retriever = FakeRetriever({first: [source], second: [source]})
+    service = LocalEvidenceAnswerService(retriever)  # type: ignore[arg-type]
+
+    result = service.answer(question)
+
+    assert retriever.calls == [first, second]
+    assert result == _refusal()
+
+
+def test_local_answer_supports_compound_question_with_separate_evidence() -> None:
+    accommodation = _policy_result("04_business_travel_policy", "4")
+    approval = _policy_result("05_expense_reimbursement_policy", "3")
+    first = (
+        "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. "
+        "Is that within the limit"
+    )
+    second = "who needs to approve my claim"
+    question = (
+        "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. "
+        "Is that within the limit, and who needs to approve my claim?"
+    )
+    retriever = FakeRetriever({first: [accommodation], second: [approval]})
+    service = LocalEvidenceAnswerService(retriever)  # type: ignore[arg-type]
+
+    result = service.answer(question)
+
+    assert result.answered is True
+    assert [citation.doc_id for citation in result.citations] == [
+        "04_business_travel_policy",
+        "05_expense_reimbursement_policy",
+    ]
+    assert all(
+        citation.quote in next(
+            chunk.text
+            for chunk in POLICY_CHUNKS
+            if chunk.doc_id == citation.doc_id and chunk.section == citation.section
+        )
+        for citation in result.citations
+    )
+
+
+def test_local_answer_resolves_pronoun_in_compound_question() -> None:
+    source = _policy_result("01_annual_leave_policy", "5")
+    first = "How many unused leave days can I carry over into next year"
+    second = "when do I have to use them"
+    combined = f"{first} {second}"
+    retriever = FakeRetriever({first: [source], combined: [source]})
+    service = LocalEvidenceAnswerService(retriever)  # type: ignore[arg-type]
+
+    result = service.answer(f"{first}, and {second}?")
+
+    assert result.answered is True
+    assert retriever.calls == [first, combined]
+    assert result.citations == [
+        AnswerCitation(source.doc_id, source.section, source.text.strip())
+    ]
+
+
+@pytest.mark.parametrize(
+    ("question", "doc_id", "section"),
+    [
+        (
+            "Which days am I expected to be in the office?",
+            "03_remote_and_hybrid_work_policy",
+            "1",
+        ),
+        (
+            "How far in advance do I need to request an international trip?",
+            "04_business_travel_policy",
+            "2",
+        ),
+    ],
+)
+def test_local_answer_selects_evidence_for_required_topics(
+    question: str,
+    doc_id: str,
+    section: str,
+) -> None:
+    source = _policy_result(doc_id, section)
+    service = LocalEvidenceAnswerService(  # type: ignore[arg-type]
+        FakeRetriever({question: [source]})
+    )
+
+    result = service.answer(question)
+
+    assert result.answered is True
+    assert result.citations[0].doc_id == doc_id
+    assert result.citations[0].section == section
+
+
+def test_local_answer_refuses_unrelated_retrieved_content() -> None:
+    source = _policy_result("01_annual_leave_policy", "3")
+    question = "What is the pension contribution percentage?"
+    service = LocalEvidenceAnswerService(  # type: ignore[arg-type]
+        FakeRetriever({question: [source]})
+    )
+
+    assert service.answer(question) == _refusal()

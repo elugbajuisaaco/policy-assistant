@@ -69,6 +69,234 @@ class AnswerResult:
     citations: list[AnswerCitation]
 
 
+class LocalEvidenceAnswerService:
+    """Return source excerpts selected deterministically from retrieved chunks.
+
+    This service is extractive, not a generative language model. It only returns
+    complete source lines from retrieved chunks and refuses when a subquestion
+    has no sufficiently topic-specific evidence.
+    """
+
+    _STOP_WORDS = frozenset(
+        {
+            "a", "about", "after", "am", "an", "and", "are", "as", "at", "be",
+            "before", "can", "company", "do", "does", "for", "from", "get", "give",
+            "have", "how", "i", "if", "in", "into", "is", "it", "me", "my", "of",
+            "on", "or", "our", "please", "should", "that", "the", "their", "them",
+            "there", "this", "to", "under", "what", "when", "where", "which",
+            "who", "why", "will", "with", "would", "you", "your",
+        }
+    )
+    _IMPORTANT_TERMS = frozenset(
+        {
+            "annual", "sick", "hybrid", "remote", "travel", "trip", "hotel",
+            "expense", "reimbursement", "claim", "lost", "stolen", "laptop",
+            "device", "learning", "training", "course", "certification",
+            "paternity", "maternity", "gift", "hospitality", "pension", "dog",
+            "pet", "stock", "option", "vesting", "overtime", "carry", "carried",
+            "certificate", "password", "software", "usb", "per", "diem",
+            "approve", "lose", "steal", "office", "international",
+        }
+    )
+    _REQUIRED_EVIDENCE = {
+        "annual": frozenset({"annual"}),
+        "sick": frozenset({"sick"}),
+        "hybrid": frozenset({"hybrid"}),
+        "remote": frozenset({"remote"}),
+        "hotel": frozenset({"hotel"}),
+        "international": frozenset({"international"}),
+        "pension": frozenset({"pension"}),
+        "dog": frozenset({"dog"}),
+        "pet": frozenset({"pet"}),
+        "stock": frozenset({"stock"}),
+        "option": frozenset({"option"}),
+        "vesting": frozenset({"vest"}),
+        "probation": frozenset({"probation"}),
+    }
+    _ALIASES = {
+        "approval": "approve",
+        "approved": "approve",
+        "approving": "approve",
+        "approves": "approve",
+        "claims": "claim",
+        "carried": "carry",
+        "carrying": "carry",
+        "courses": "course",
+        "days": "day",
+        "devices": "device",
+        "gifts": "gift",
+        "laptop": "device",
+        "laptops": "device",
+        "lost": "lose",
+        "loss": "lose",
+        "medical": "medical",
+        "options": "option",
+        "reimbursed": "reimburse",
+        "reimbursement": "reimburse",
+        "stolen": "steal",
+        "suppliers": "supplier",
+        "training": "train",
+        "trips": "trip",
+        "working": "work",
+        "days": "day",
+        "within": "within",
+    }
+    _COMPOUND_BREAK = re.compile(
+        r",?\s+and\s+(?=(?:who|what|when|where|why|which|how|whether|"
+        r"can|do|does|is|are|will|must|should)\b)",
+        re.IGNORECASE,
+    )
+    _TOKEN = re.compile(r"[a-z]+")
+
+    def __init__(
+        self,
+        retriever: PolicyRetriever,
+        *,
+        max_question_chars: int = 1000,
+    ) -> None:
+        if (
+            isinstance(max_question_chars, bool)
+            or not isinstance(max_question_chars, int)
+            or max_question_chars < 1
+        ):
+            raise ValueError("max_question_chars must be a positive integer.")
+        self.retriever = retriever
+        self.max_question_chars = max_question_chars
+
+    def answer(self, question: str) -> AnswerResult:
+        """Return exact retrieved excerpts, refusing unsupported question parts."""
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError("question must be a non-empty string.")
+        question = question.strip()
+        if len(question) > self.max_question_chars:
+            raise ValueError(
+                f"question must not exceed {self.max_question_chars} characters."
+            )
+
+        subquestions = self._split_question(question)
+        answers: list[str] = []
+        citations: list[AnswerCitation] = []
+        seen_citations: set[tuple[str, str, str]] = set()
+        previous_subquestion = ""
+
+        for subquestion in subquestions:
+            query_terms = self._terms(subquestion)
+            if len(query_terms) < 2:
+                query_terms = self._terms(question)
+
+            retrieval_question = subquestion
+            if previous_subquestion and re.search(
+                r"\b(?:it|them|that|those|these)\b",
+                subquestion,
+                re.IGNORECASE,
+            ):
+                query_terms.update(self._terms(previous_subquestion))
+                retrieval_question = f"{previous_subquestion} {subquestion}"
+
+            results = self.retriever.retrieve(retrieval_question)
+            if not results and subquestion != question:
+                results = self.retriever.retrieve(question)
+
+            evidence = self._select_evidence(query_terms, results)
+            if not evidence:
+                return self._refusal()
+
+            answers.append("\n".join(chunk.text.strip() for chunk in evidence))
+            previous_subquestion = subquestion
+            for chunk in evidence:
+                quote = chunk.text.strip()
+                identity = (chunk.doc_id, chunk.section, quote)
+                if identity not in seen_citations:
+                    seen_citations.add(identity)
+                    citations.append(
+                        AnswerCitation(
+                            doc_id=chunk.doc_id,
+                            section=chunk.section,
+                            quote=quote,
+                        )
+                    )
+
+        return AnswerResult(
+            answered=True,
+            answer="\n".join(answers),
+            citations=citations,
+        )
+
+    @classmethod
+    def _split_question(cls, question: str) -> list[str]:
+        """Split explicit compound clauses while preserving each clause wording."""
+        parts = [part.strip(" ,?!.") for part in cls._COMPOUND_BREAK.split(question)]
+        parts = [part for part in parts if part]
+        if not parts or len(parts) > DEFAULT_MAX_SUBQUESTIONS:
+            return [question]
+        return parts
+
+    @classmethod
+    def _terms(cls, text: str) -> set[str]:
+        """Normalize meaningful terms for conservative evidence matching."""
+        normalized: set[str] = set()
+        for token in cls._TOKEN.findall(text.casefold()):
+            if token in cls._STOP_WORDS:
+                continue
+            term = cls._ALIASES.get(token, token)
+            if term.endswith("ies") and len(term) > 4:
+                term = term[:-3] + "y"
+            elif term.endswith("s") and len(term) > 3 and not term.endswith("ss"):
+                term = term[:-1]
+            normalized.add(term)
+        return normalized
+
+    @classmethod
+    def _select_evidence(
+        cls,
+        query_terms: set[str],
+        results: Sequence[RetrievalResult],
+    ) -> list[RetrievalResult]:
+        """Select retrieved source sections with query-specific lexical support."""
+        selected: list[RetrievalResult] = []
+        seen_ids: set[str] = set()
+        required: set[str] = set()
+        for term in query_terms:
+            required.update(cls._REQUIRED_EVIDENCE.get(term, ()))
+
+        for result in results:
+            text_terms = cls._terms(result.text)
+            if required and not required.issubset(text_terms):
+                continue
+
+            overlap = query_terms & text_terms
+            if not overlap:
+                continue
+            important_overlap = overlap & cls._IMPORTANT_TERMS
+            if not important_overlap:
+                continue
+            if not result.text.strip() or result.chunk_id in seen_ids:
+                continue
+            seen_ids.add(result.chunk_id)
+            selected.append(result)
+        if not selected:
+            return []
+
+        scores = {
+            result.chunk_id: len(query_terms & cls._terms(result.text))
+            for result in selected
+        }
+        best_score = max(scores.values())
+        return [
+            result
+            for result in selected
+            if scores[result.chunk_id] >= max(1, best_score - 1)
+        ]
+
+    @staticmethod
+    def _refusal() -> AnswerResult:
+        return AnswerResult(
+            answered=False,
+            answer=REFUSAL_ANSWER,
+            citations=[],
+        )
+
+
 class GeminiAnswerService:
     """Decompose employee questions, retrieve evidence, and ground answers."""
 

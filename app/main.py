@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 
 from app.answering import (
     AnswerResult,
-    GeminiAnswerService,
+    LocalEvidenceAnswerService,
     GeminiConfigurationError,
     GeminiProviderError,
     InvalidAnswerGenerationOutput,
@@ -37,7 +37,7 @@ def _create_default_service() -> AnswerService:
     project_root = Path(__file__).resolve().parents[1]
     chunks = load_policy_chunks(project_root / "policies")
     retriever = PolicyRetriever(chunks)
-    return GeminiAnswerService(retriever)
+    return LocalEvidenceAnswerService(retriever)
 
 
 def create_app(
