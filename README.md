@@ -31,6 +31,7 @@ instead of a guess.
 - Python 3.12
 - FastAPI, Pydantic, and Uvicorn
 - Sentence Transformers: `sentence-transformers/all-MiniLM-L6-v2`
+- Embedding dimension: 384
 - ChromaDB with an ephemeral, in-memory collection
 - Pytest and HTTPX for tests and evaluation requests
 
@@ -228,6 +229,8 @@ Tests cover policy ingestion, retrieval, answer validation, API schemas and
 error handling, and evaluation input/grading behavior. Mocked tests are
 regression checks; they do not substitute for checking the live model-backed
 API.
+
+Latest verified automated run: **125 tests passed**.
 
 ## Evaluation and human grading
 

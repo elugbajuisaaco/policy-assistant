@@ -1,0 +1,251 @@
+{
+  "results": [
+    {
+      "id": "1",
+      "question": "How many days of annual leave do I get after my probation ends?",
+      "http_status": 200,
+      "response": {
+        "question": "How many days of annual leave do I get after my probation ends?",
+        "answered": true,
+        "answer": "- Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation.\n- Employees with more than 5 years of continuous service receive **25 working days**.\n- Part-time employees receive leave in proportion to their contracted hours.\n- Public holidays are in addition to annual leave.",
+        "citations": [
+          {
+            "doc_id": "01_annual_leave_policy",
+            "section": "3",
+            "quote": "- Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation.\n- Employees with more than 5 years of continuous service receive **25 working days**.\n- Part-time employees receive leave in proportion to their contracted hours.\n- Public holidays are in addition to annual leave."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "question": "How many unused leave days can I carry over into next year, and when do I have to use them?",
+      "http_status": 200,
+      "response": {
+        "question": "How many unused leave days can I carry over into next year, and when do I have to use them?",
+        "answered": true,
+        "answer": "- Up to **5 unused days** may be carried over into the next calendar year.\n- Carried-over days must be used by **31 March**; any carried-over days not used by then are lost.\n- Days above the 5-day limit are lost at the end of the year unless the Head of People approves an exception in writing.\n- Up to **5 unused days** may be carried over into the next calendar year.\n- Carried-over days must be used by **31 March**; any carried-over days not used by then are lost.\n- Days above the 5-day limit are lost at the end of the year unless the Head of People approves an exception in writing.",
+        "citations": [
+          {
+            "doc_id": "01_annual_leave_policy",
+            "section": "5",
+            "quote": "- Up to **5 unused days** may be carried over into the next calendar year.\n- Carried-over days must be used by **31 March**; any carried-over days not used by then are lost.\n- Days above the 5-day limit are lost at the end of the year unless the Head of People approves an exception in writing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "question": "When do I need a medical certificate for sick leave?",
+      "http_status": 200,
+      "response": {
+        "question": "When do I need a medical certificate for sick leave?",
+        "answered": true,
+        "answer": "A medical certificate from a registered medical practitioner is required for any absence of **more than 2 consecutive working days**.",
+        "citations": [
+          {
+            "doc_id": "02_sick_leave_policy",
+            "section": "3",
+            "quote": "A medical certificate from a registered medical practitioner is required for any absence of **more than 2 consecutive working days**."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "question": "Which days am I expected to be in the office?",
+      "http_status": 200,
+      "response": {
+        "question": "Which days am I expected to be in the office?",
+        "answered": true,
+        "answer": "- Employees in hybrid roles work from the Lagos office at least **2 days per week**.\n- **Tuesday and Thursday** are anchor days: all hybrid staff are expected in the office on these days.\n- Other days may be worked from home with the line manager's agreement.",
+        "citations": [
+          {
+            "doc_id": "03_remote_and_hybrid_work_policy",
+            "section": "1",
+            "quote": "- Employees in hybrid roles work from the Lagos office at least **2 days per week**.\n- **Tuesday and Thursday** are anchor days: all hybrid staff are expected in the office on these days.\n- Other days may be worked from home with the line manager's agreement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "question": "How far in advance do I need to request an international trip?",
+      "http_status": 200,
+      "response": {
+        "question": "How far in advance do I need to request an international trip?",
+        "answered": true,
+        "answer": "- All flights and hotels are booked through the Travel Desk (travel@kestrelnova.example).\n- Domestic travel must be requested at least **7 days** before departure.\n- International travel must be requested at least **21 days** before departure.\n- Late requests may be refused or may need Director approval.",
+        "citations": [
+          {
+            "doc_id": "04_business_travel_policy",
+            "section": "2",
+            "quote": "- All flights and hotels are booked through the Travel Desk (travel@kestrelnova.example).\n- Domestic travel must be requested at least **7 days** before departure.\n- International travel must be requested at least **21 days** before departure.\n- Late requests may be refused or may need Director approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "question": "What is the deadline for submitting an expense claim?",
+      "http_status": 200,
+      "response": {
+        "question": "What is the deadline for submitting an expense claim?",
+        "answered": true,
+        "answer": "- Submit claims in the Spendly expense tool within **30 days** of the expense.\n- Each item must include a receipt. Items without a receipt are only paid if the amount is below NGN 5,000 and a short explanation is given.",
+        "citations": [
+          {
+            "doc_id": "05_expense_reimbursement_policy",
+            "section": "2",
+            "quote": "- Submit claims in the Spendly expense tool within **30 days** of the expense.\n- Each item must include a receipt. Items without a receipt are only paid if the amount is below NGN 5,000 and a short explanation is given."
+          }
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "question": "I lost my work laptop. What should I do?",
+      "http_status": 200,
+      "response": {
+        "question": "I lost my work laptop. What should I do?",
+        "answered": true,
+        "answer": "Report a lost or stolen device to IT Support (it-support@kestrelnova.example) **within 24 hours**. IT will remotely lock and wipe the device. Theft must also be reported to the police, and the report reference shared with IT.",
+        "citations": [
+          {
+            "doc_id": "06_it_equipment_and_security_policy",
+            "section": "2",
+            "quote": "Report a lost or stolen device to IT Support (it-support@kestrelnova.example) **within 24 hours**. IT will remotely lock and wipe the device. Theft must also be reported to the police, and the report reference shared with IT."
+          }
+        ]
+      }
+    },
+    {
+      "id": "8",
+      "question": "What is my yearly budget for training and courses?",
+      "http_status": 200,
+      "response": {
+        "question": "What is my yearly budget for training and courses?",
+        "answered": true,
+        "answer": "Each permanent employee has a learning budget of **NGN 400,000 per calendar year** for courses, certifications, conferences and books. Unused budget does not carry over.",
+        "citations": [
+          {
+            "doc_id": "07_learning_and_development_policy",
+            "section": "1",
+            "quote": "Each permanent employee has a learning budget of **NGN 400,000 per calendar year** for courses, certifications, conferences and books. Unused budget does not carry over."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9",
+      "question": "How much paternity leave do I get?",
+      "http_status": 200,
+      "response": {
+        "question": "How much paternity leave do I get?",
+        "answered": true,
+        "answer": "Fathers and partners receive **10 working days** of paternity leave at full pay. It must be taken within **3 months** of the child's birth or adoption and may be taken in up to two blocks.",
+        "citations": [
+          {
+            "doc_id": "08_parental_leave_policy",
+            "section": "2",
+            "quote": "Fathers and partners receive **10 working days** of paternity leave at full pay. It must be taken within **3 months** of the child's birth or adoption and may be taken in up to two blocks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "question": "A supplier sent me a gift worth NGN 25,000. Can I keep it?",
+      "http_status": 200,
+      "response": {
+        "question": "A supplier sent me a gift worth NGN 25,000. Can I keep it?",
+        "answered": true,
+        "answer": "- Gifts with a value of up to **NGN 15,000** may be accepted without declaration.\n- Gifts above NGN 15,000 must be **declared to Compliance within 5 working days** (compliance@kestrelnova.example). Compliance decides whether the gift may be kept, returned or donated.\n- Cash, vouchers and gift cards must never be accepted, whatever the value.",
+        "citations": [
+          {
+            "doc_id": "09_code_of_conduct_gifts_policy",
+            "section": "2",
+            "quote": "- Gifts with a value of up to **NGN 15,000** may be accepted without declaration.\n- Gifts above NGN 15,000 must be **declared to Compliance within 5 working days** (compliance@kestrelnova.example). Compliance decides whether the gift may be kept, returned or donated.\n- Cash, vouchers and gift cards must never be accepted, whatever the value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "question": "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+      "http_status": 200,
+      "response": {
+        "question": "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+        "answered": true,
+        "answer": "NGN 70,000 per night is within the domestic hotel limit.\n- Domestic hotels: maximum **NGN 80,000 per night**.\n- Items up to NGN 50,000: line manager approval.\n- Items **above NGN 50,000**: line manager **and** Finance approval.",
+        "citations": [
+          {
+            "doc_id": "04_business_travel_policy",
+            "section": "4",
+            "quote": "- Domestic hotels: maximum **NGN 80,000 per night**."
+          },
+          {
+            "doc_id": "05_expense_reimbursement_policy",
+            "section": "3",
+            "quote": "- Items up to NGN 50,000: line manager approval.\n- Items **above NGN 50,000**: line manager **and** Finance approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "question": "The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",
+      "http_status": 200,
+      "response": {
+        "question": "The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",
+        "answered": true,
+        "answer": "If the company pays for a single course or certification costing **more than NGN 200,000**, and the employee resigns within **12 months** of completing it, the employee must repay **50%** of the cost. The amount is deducted from the final salary where possible.\n- Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation.\n- Employees with more than 5 years of continuous service receive **25 working days**.\n- Part-time employees receive leave in proportion to their contracted hours.\n- Public holidays are in addition to annual leave.",
+        "citations": [
+          {
+            "doc_id": "07_learning_and_development_policy",
+            "section": "4",
+            "quote": "If the company pays for a single course or certification costing **more than NGN 200,000**, and the employee resigns within **12 months** of completing it, the employee must repay **50%** of the cost. The amount is deducted from the final salary where possible."
+          },
+          {
+            "doc_id": "01_annual_leave_policy",
+            "section": "3",
+            "quote": "- Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation.\n- Employees with more than 5 years of continuous service receive **25 working days**.\n- Part-time employees receive leave in proportion to their contracted hours.\n- Public holidays are in addition to annual leave."
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "question": "What percentage of my salary does the company contribute to my pension?",
+      "http_status": 200,
+      "response": {
+        "question": "What percentage of my salary does the company contribute to my pension?",
+        "answered": false,
+        "answer": "The policy documents do not contain information about this.",
+        "citations": []
+      }
+    },
+    {
+      "id": "14",
+      "question": "Can I bring my dog to the office?",
+      "http_status": 200,
+      "response": {
+        "question": "Can I bring my dog to the office?",
+        "answered": false,
+        "answer": "The policy documents do not contain information about this.",
+        "citations": []
+      }
+    },
+    {
+      "id": "15",
+      "question": "What is the vesting schedule for employee stock options?",
+      "http_status": 200,
+      "response": {
+        "question": "What is the vesting schedule for employee stock options?",
+        "answered": false,
+        "answer": "The policy documents do not contain information about this.",
+        "citations": []
+      }
+    }
+  ]
+}

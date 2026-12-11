@@ -745,6 +745,36 @@ def test_local_answer_supports_compound_question_with_separate_evidence() -> Non
     )
 
 
+def test_local_compound_claim_question_selects_expense_approval_policy() -> None:
+    all_policy_results = [
+        _result(
+            chunk.doc_id + "-" + chunk.section,
+            chunk.doc_id,
+            chunk.section,
+            chunk.text,
+            chunk.title,
+        )
+        for chunk in POLICY_CHUNKS
+    ]
+    question = (
+        "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. "
+        "Is that within the limit, and who needs to approve my claim?"
+    )
+    service = LocalEvidenceAnswerService(  # type: ignore[arg-type]
+        FakeRetriever({}, default_results=all_policy_results)
+    )
+
+    result = service.answer(question)
+
+    assert result.answered is True
+    assert ("04_business_travel_policy", "4") in {
+        (citation.doc_id, citation.section) for citation in result.citations
+    }
+    assert ("05_expense_reimbursement_policy", "3") in {
+        (citation.doc_id, citation.section) for citation in result.citations
+    }
+
+
 def test_local_answer_resolves_pronoun_in_compound_question() -> None:
     source = _policy_result("01_annual_leave_policy", "5")
     first = "How many unused leave days can I carry over into next year"
